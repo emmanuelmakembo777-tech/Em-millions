@@ -1,0 +1,3973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shez Cafe & Art Gallery — Where Art Meets Fine Zambian Cuisine | Lusaka</title>
+    <meta name="description" content="Experience the finest Zambian cuisine at Shez Cafe & Art Gallery in Kabulonga, Lusaka. Known for goat soup, pork chop curry, signature mojitos, and rotating local art exhibitions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Poppins:wght@300;400;500;600;700&family=Satisfy&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a0a0a;
+            --primary-light: #f5f0e8;
+            --pure-white: #ffffff;
+            --accent-red: #c0392b;
+            --accent-red-dark: #962d22;
+            --accent-red-light: #d94535;
+            --accent-gold: #c9a84c;
+            --accent-gold-light: #e8c96d;
+            --whatsapp-green: #25d366;
+            --text-dark: #1a1a1a;
+            --text-muted: #666666;
+            --text-light: #a0a0a0;
+            --card-dark: #141414;
+            --card-dark-light: #1a1a1a;
+            --card-border: #2a2a2a;
+            --cream-card: #faf8f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary-dark);
+            color: var(--pure-white);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 12px;
+            height: 12px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.15s ease, background 0.15s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor.hover {
+            transform: scale(2.5);
+            background: transparent;
+            border: 2px solid var(--accent-red);
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+            z-index: 10001;
+            transition: width 0.1s linear;
+        }
+
+        /* Page Loader */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--pure-white);
+            opacity: 0;
+            transform: scale(0.8);
+            animation: loaderFadeIn 0.8s ease forwards 0.3s;
+        }
+
+        .loader-logo span {
+            color: var(--accent-red);
+        }
+
+        .loader-tagline {
+            font-family: 'Satisfy', cursive;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-top: 0.5rem;
+            opacity: 0;
+            animation: loaderFadeIn 0.8s ease forwards 0.6s;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: var(--card-border);
+            margin: 2rem auto 0;
+            overflow: hidden;
+            opacity: 0;
+            animation: loaderFadeIn 0.8s ease forwards 0.8s;
+        }
+
+        .loader-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+            animation: loaderBar 1.5s ease forwards 1s;
+        }
+
+        @keyframes loaderFadeIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes loaderBar {
+            to { width: 100%; }
+        }
+
+        /* Grain Texture Overlay */
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background: var(--primary-dark);
+            border-bottom: 1px solid var(--card-border);
+            padding: 8px 0;
+            font-size: 0.8rem;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .announcement-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .announcement-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .announcement-left a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .announcement-left a:hover {
+            color: var(--accent-gold);
+        }
+
+        .announcement-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .open-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-gold);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .announcement-instagram {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 37px;
+            left: 0;
+            width: 100%;
+            padding: 1rem 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            top: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar.scrolled .nav-container {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: padding 0.4s ease;
+        }
+
+        .nav-logo {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+
+        .nav-logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--pure-white);
+            line-height: 1;
+        }
+
+        .nav-logo-main span {
+            color: var(--accent-red);
+        }
+
+        .nav-logo-sub {
+            font-family: 'Satisfy', cursive;
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--pure-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-cart {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--pure-white);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-cart:hover {
+            color: var(--accent-gold);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent-red);
+            color: var(--pure-white);
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .cart-badge.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-red);
+            color: var(--pure-white);
+            border-color: var(--accent-red);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-red-dark);
+            border-color: var(--accent-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(192, 57, 43, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--pure-white);
+            border-color: var(--pure-white);
+        }
+
+        .btn-outline:hover {
+            background: var(--pure-white);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            border-color: var(--accent-gold);
+        }
+
+        .btn-gold:hover {
+            background: var(--accent-gold-light);
+            border-color: var(--accent-gold-light);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--pure-white);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-content {
+            text-align: center;
+        }
+
+        .mobile-menu a {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--pure-white);
+            text-decoration: none;
+            padding: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .mobile-menu.active a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--primary-dark);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(192, 57, 43, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(201, 168, 76, 0.08) 0%, transparent 40%);
+            animation: heroBreathing 8s ease-in-out infinite;
+        }
+
+        @keyframes heroBreathing {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.4;
+            animation: floatUp 15s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-label {
+            font-family: 'Satisfy', cursive;
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 2s;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 2.2s;
+        }
+
+        .hero-title .accent {
+            color: var(--accent-red);
+            font-style: italic;
+        }
+
+        .hero-title .underline {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title .underline::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--accent-gold), transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: drawLine 1s ease forwards 2.8s;
+        }
+
+        @keyframes drawLine {
+            to { transform: scaleX(1); }
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 2.4s;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 2.6s;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 2.8s;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 2.5s;
+        }
+
+        .plate-circle {
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #2a2a2a, var(--card-dark));
+            border: 3px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5),
+                        inset 0 0 60px rgba(201, 168, 76, 0.1);
+        }
+
+        .plate-emoji {
+            font-size: 10rem;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+        }
+
+        /* Floating Badges */
+        .badge {
+            position: absolute;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .badge-top-rated {
+            top: 20px;
+            right: -60px;
+            background: linear-gradient(135deg, var(--pure-white), #f0f0f0);
+            color: var(--text-dark);
+            animation-delay: 0s;
+        }
+
+        .badge-gallery {
+            bottom: 60px;
+            left: -80px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--primary-dark);
+            animation-delay: 1s;
+        }
+
+        .badge-discount {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--pure-white);
+            box-shadow: 0 10px 30px rgba(192, 57, 43, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .badge-stars {
+            color: var(--accent-gold);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Wave Divider */
+        .wave-divider {
+            height: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wave-divider svg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .wave-divider.dark-cream {
+            background: var(--primary-dark);
+        }
+
+        .wave-divider.cream-dark {
+            background: var(--primary-light);
+        }
+
+        .wave-divider.dark-white {
+            background: var(--primary-dark);
+        }
+
+        .wave-divider.white-dark {
+            background: var(--pure-white);
+        }
+
+        .wave-divider.cream-black {
+            background: var(--primary-light);
+        }
+
+        /* Features Strip */
+        .features-strip {
+            background: var(--primary-light);
+            padding: 60px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--pure-white);
+            border: 2px dashed var(--accent-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--pure-white);
+            padding: 100px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content {
+            max-width: 550px;
+        }
+
+        .section-label {
+            font-family: 'Satisfy', cursive;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title .accent {
+            color: var(--accent-red);
+        }
+
+        .about-text {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .about-contact-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .about-contact-row span:first-child {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .about-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 1.5rem;
+        }
+
+        .about-img {
+            background: var(--card-dark);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            aspect-ratio: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .about-img:hover {
+            transform: scale(1.02);
+        }
+
+        .about-img.large {
+            grid-column: span 2;
+            aspect-ratio: 2/1;
+        }
+
+        .about-img.stat {
+            background: var(--accent-red);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--pure-white);
+        }
+
+        .about-img.stat .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+        }
+
+        .about-img.stat .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background: var(--primary-light);
+            padding: 100px 0;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid var(--card-border);
+            background: var(--pure-white);
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+            color: var(--pure-white);
+            box-shadow: 0 5px 20px rgba(192, 57, 43, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background: var(--card-dark);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-item.hide {
+            display: none;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-3px);
+            border-left: 4px solid var(--accent-red);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-item-img {
+            width: 80px;
+            height: 80px;
+            min-width: 80px;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .menu-item-content {
+            flex: 1;
+        }
+
+        .menu-item-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--pure-white);
+        }
+
+        .menu-item-badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .badge-fan {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        .badge-chef {
+            background: var(--accent-red);
+            color: var(--pure-white);
+        }
+
+        .badge-new {
+            background: var(--whatsapp-green);
+            color: var(--pure-white);
+        }
+
+        .badge-popular {
+            background: #9b59b6;
+            color: var(--pure-white);
+        }
+
+        .menu-item-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+
+        .menu-item-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-item-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .add-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent-red);
+            border: none;
+            color: var(--pure-white);
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            background: var(--accent-red-light);
+            transform: scale(1.1);
+        }
+
+        /* Promo Banner */
+        .promo-section {
+            background: var(--primary-dark);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(192, 57, 43, 0.1) 0%, transparent 60%);
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .promo-content {
+            max-width: 500px;
+        }
+
+        .promo-content .section-title {
+            color: var(--pure-white);
+        }
+
+        .promo-text {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .promo-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .promo-card {
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .promo-card:hover {
+            transform: scale(1.03);
+        }
+
+        .promo-card.dark {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 1px solid var(--card-border);
+        }
+
+        .promo-card.red {
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-red-dark));
+        }
+
+        .promo-card-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .promo-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-card.dark .promo-card-title {
+            color: var(--pure-white);
+        }
+
+        .promo-card.red .promo-card-title {
+            color: var(--pure-white);
+        }
+
+        .promo-card-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .promo-card.red .promo-card-price {
+            color: var(--accent-gold-light);
+        }
+
+        /* Events Section */
+        .events-section {
+            background: var(--pure-white);
+            padding: 100px 0;
+        }
+
+        .events-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: var(--pure-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .event-header {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+        }
+
+        .event-header.music {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+        }
+
+        .event-header.art {
+            background: linear-gradient(135deg, #c9a84c, #e8c96d);
+        }
+
+        .event-header.birthday {
+            background: linear-gradient(135deg, var(--accent-red), #e74c3c);
+        }
+
+        .event-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .event-header.music .event-badge {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        .event-header.art .event-badge {
+            background: var(--primary-dark);
+            color: var(--pure-white);
+        }
+
+        .event-header.birthday .event-badge {
+            background: var(--pure-white);
+            color: var(--accent-red);
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .event-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .event-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .event-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-dark);
+            color: var(--pure-white);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .event-btn:hover {
+            background: var(--accent-red);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--primary-light);
+            padding: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-family: 'Satisfy', cursive;
+            font-size: 3.5rem;
+            color: var(--accent-red);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: var(--pure-white);
+            padding: 100px 0;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            background: var(--card-dark);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(192, 57, 43, 0.8);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item::after {
+            content: '👁';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+            font-size: 8rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: var(--primary-light);
+            padding: 100px 0;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--pure-white);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-stars {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--pure-white);
+        }
+
+        .testimonial-avatar.c1 { background: var(--accent-red); }
+        .testimonial-avatar.c2 { background: var(--accent-gold); }
+        .testimonial-avatar.c3 { background: #9b59b6; }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .testimonial-location {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--primary-dark);
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(192, 57, 43, 0.08) 0%, transparent 50%);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            max-width: 500px;
+        }
+
+        .contact-info .section-title {
+            color: var(--pure-white);
+        }
+
+        .contact-text {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background: var(--card-dark-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--accent-red);
+        }
+
+        .contact-item-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-item-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-item-value {
+            font-size: 1rem;
+            color: var(--pure-white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item-value:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--card-dark-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-red);
+            transform: translateY(-3px);
+        }
+
+        .hours-card {
+            background: var(--card-dark-light);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .hours-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--pure-white);
+            margin-bottom: 1rem;
+        }
+
+        .hours-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-row .day {
+            color: var(--text-light);
+        }
+
+        .hours-row .time {
+            color: var(--pure-white);
+        }
+
+        .hours-row.today {
+            background: rgba(192, 57, 43, 0.2);
+            margin: 0 -1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .hours-row.today .day,
+        .hours-row.today .time {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Reservation Form */
+        .reservation-form {
+            background: var(--card-dark-light);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid var(--card-border);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--pure-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 0.9rem 1rem;
+            background: var(--primary-dark);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: var(--pure-white);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.2);
+        }
+
+        .form-input.error,
+        .form-select.error,
+        .form-textarea.error {
+            border-color: var(--accent-red);
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-select {
+            cursor: pointer;
+        }
+
+        .form-select option {
+            background: var(--primary-dark);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.1rem;
+            margin-top: 1rem;
+            background: var(--accent-red);
+            color: var(--pure-white);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(192, 57, 43, 0.4);
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--card-border);
+            padding: 60px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-brand .nav-logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--pure-white);
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .footer-bar {
+            border-top: 1px solid var(--card-border);
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .footer-tagline {
+            font-family: 'Satisfy', cursive;
+            font-size: 1rem;
+            color: var(--accent-gold);
+        }
+
+        /* Floating Elements */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--whatsapp-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            animation: whatsappPulse 2s infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes whatsappPulse {
+            0%, 100% { box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 5px 40px rgba(37, 211, 102, 0.6); }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--pure-white);
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(192, 57, 43, 0.4);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background: var(--accent-red-dark);
+        }
+
+        /* Cart Drawer */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cart-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            max-width: 100%;
+            height: 100%;
+            background: var(--card-dark-light);
+            z-index: 1002;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.show {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--pure-white);
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .cart-close:hover {
+            color: var(--accent-red);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+        }
+
+        .cart-empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--primary-dark);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-emoji {
+            font-size: 2.5rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--pure-white);
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--card-dark-light);
+            border: 1px solid var(--card-border);
+            color: var(--pure-white);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .qty-btn:hover {
+            background: var(--accent-red);
+        }
+
+        .cart-item-qty {
+            color: var(--pure-white);
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .cart-item-remove:hover {
+            color: var(--accent-red);
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .cart-total-label {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .cart-total-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .cart-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .cart-btn {
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .cart-btn.primary {
+            background: var(--primary-dark);
+            color: var(--pure-white);
+        }
+
+        .cart-btn.primary:hover {
+            background: var(--accent-red);
+        }
+
+        .cart-btn.whatsapp {
+            background: var(--whatsapp-green);
+            color: var(--pure-white);
+        }
+
+        .cart-btn.whatsapp:hover {
+            background: #20bd5a;
+        }
+
+        /* Event Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 1rem;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--card-dark-light);
+            border-radius: 24px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 2rem 2rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--pure-white);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-red);
+        }
+
+        .modal-body {
+            padding: 0 2rem 2rem;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            font-size: 15rem;
+            animation: lightboxZoom 0.3s ease;
+        }
+
+        @keyframes lightboxZoom {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: none;
+            border: none;
+            color: var(--pure-white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-red);
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 4000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .toast {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            min-width: 280px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: var(--whatsapp-green);
+            color: var(--pure-white);
+        }
+
+        .toast.error {
+            background: var(--accent-red);
+            color: var(--pure-white);
+        }
+
+        .toast.info {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        /* Fade-up Animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-text {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .promo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 150px);
+            }
+
+            .gallery-item.large {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .announcement-bar {
+                display: none;
+            }
+
+            .navbar {
+                top: 0;
+                background: rgba(10, 10, 10, 0.95);
+                backdrop-filter: blur(20px);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-actions .btn {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images {
+                order: -1;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(6, 150px);
+            }
+
+            .gallery-item.large {
+                grid-column: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: span 1;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+
+            .cursor {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+
+            .cart-drawer {
+                width: 100%;
+                right: -100%;
+            }
+
+            .toast-container {
+                left: 1rem;
+                right: 1rem;
+                bottom: 80px;
+            }
+
+            .toast {
+                min-width: auto;
+                width: 100%;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-logo">Shez<span>.</span></div>
+            <div class="loader-tagline">Cafe & Art Gallery</div>
+            <div class="loader-bar">
+                <div class="loader-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <div class="announcement-left">
+                <a href="tel:+260777150001">📞 +260 77 715 0001</a>
+                <a href="https://maps.google.com/?q=50J+Sable+Road+Kabulonga+Lusaka" target="_blank">📍 50J, Sable Road, Kabulonga, Lusaka</a>
+            </div>
+            <div class="announcement-right">
+                <div class="open-status">
+                    <span class="pulse-dot"></span>
+                    <span>Open Today: 10AM – 10:30PM</span>
+                </div>
+                <a href="https://instagram.com/shezcafe" target="_blank" class="announcement-instagram">@shezcafe</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="nav-logo-main">Shez<span>.</span></span>
+                <span class="nav-logo-sub">Cafe & Art Gallery</span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#about">Our Story</a>
+                <a href="#events">Events</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="nav-cart" id="cartBtn">
+                    🛒
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <a href="#reservation" class="btn btn-primary">📞 Call Now</a>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">Our Story</a>
+            <a href="#events">Events</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+            <a href="#reservation" class="btn btn-primary" style="margin-top: 1rem;">📞 Call Now</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="particles" id="particles"></div>
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-label">Shez Cafe & Art Gallery — Kabulonga, Lusaka</p>
+                <h1 class="hero-title">Best Dining Experience In <span class="accent underline">Lusaka.</span></h1>
+                <p class="hero-text">Where art meets fine Zambian cuisine. Experience the perfect blend of traditional Zambian flavors, modern fusion creativity, and an inspiring rotating art gallery in the heart of Kabulonga.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">🍽️ View Menu</a>
+                    <a href="#reservation" class="btn btn-outline">📅 Reserve a Table</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-count="10">0</div>
+                        <div class="hero-stat-label">K+ Guests</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-count="39">0</div>
+                        <div class="hero-stat-label">Years</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-count="30">0</div>
+                        <div class="hero-stat-label">Menu Items</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-count="500">0</div>
+                        <div class="hero-stat-label">Events</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="plate-circle">
+                    <span class="plate-emoji">🥩</span>
+                    <div class="badge badge-top-rated">
+                        <span class="badge-stars">★★★★★</span><br>
+                        Top Rated<br>Best in Lusaka
+                    </div>
+                    <div class="badge badge-gallery">
+                        🎨 Art Gallery<br>Local Zambian Art
+                    </div>
+                    <div class="badge-discount">
+                        30% OFF<br>First Order
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider: Dark to Cream -->
+    <div class="wave-divider dark-cream">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="#f5f0e8" d="M0,0 C480,100 960,100 1440,0 L1440,0 L0,0 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Features Strip -->
+    <section class="features-strip">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card fade-up">
+                    <div class="feature-icon">📋</div>
+                    <h3 class="feature-title">Order Your Food</h3>
+                    <p class="feature-text">Browse our delicious menu and order online or via WhatsApp for pickup or delivery</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div class="feature-icon">🚗</div>
+                    <h3 class="feature-title">Delivery or Pickup</h3>
+                    <p class="feature-text">Fast, reliable delivery across Lusaka. Or pick up your order at our Kabulonga location</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h3 class="feature-title">Fresh Daily Menu</h3>
+                    <p class="feature-text">Locally sourced Zambian ingredients, prepared fresh every day by our expert chefs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider: Cream to White -->
+    <div class="wave-divider cream-dark">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="#ffffff" d="M0,100 C480,0 960,0 1440,100 L1440,100 L0,100 Z"></path>
+        </svg>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content fade-up">
+                    <p class="section-label">We always provide fresh meals</p>
+                    <h2 class="section-title">We Always Try To <span class="accent">Care</span> Our <span class="accent">Client</span> Satisfaction.</h2>
+                    <p class="about-text">For over 39 years, Shez Cafe & Art Gallery has been a cornerstone of Kabulonga, serving authentic Zambian cuisine with a modern twist. Our commitment to quality ingredients, passionate cooking, and warm hospitality has made us Lusaka's most beloved dining destination.</p>
+                    <p class="about-text">Beyond our kitchen, we've created a vibrant gallery space showcasing local Zambian artists, making every visit a feast for both the palate and the soul. Whether you're here for a romantic dinner, family celebration, or simply to enjoy our famous goat soup, you'll always feel at home at Shez.</p>
+                    <div class="about-contact">
+                        <div class="about-contact-row">
+                            <span>📞</span>
+                            <span>+260 77 715 0001 · +260 211 356 429</span>
+                        </div>
+                        <div class="about-contact-row">
+                            <span>🕐</span>
+                            <span>Tue–Sun: 10AM – 10:30PM</span>
+                        </div>
+                    </div>
+                    <div class="about-buttons">
+                        <a href="#menu" class="btn btn-primary">🍽️ Explore Menu</a>
+                        <a href="#contact" class="btn btn-outline">📍 Get Directions</a>
+                    </div>
+                </div>
+                <div class="about-images fade-up">
+                    <div class="about-img large">🍖</div>
+                    <div class="about-img">🍹</div>
+                    <div class="about-img stat">
+                        <span class="number">39+</span>
+                        <span class="label">Years Serving Lusaka</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider: White to Cream -->
+    <div class="wave-divider white-dark">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="#f5f0e8" d="M0,0 C480,100 960,100 1440,0 L1440,0 L0,0 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="menu-header fade-up">
+                <p class="section-label">Fresh ingredients, amazing flavors</p>
+                <h2 class="section-title">Shez Cafe <span class="accent">Special</span> Menu</h2>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">From traditional Zambian dishes to modern fusion creations, every item on our menu is crafted with love and the finest local ingredients.</p>
+            </div>
+
+            <div class="menu-filters fade-up">
+                <button class="filter-btn active" data-filter="all">ALL FOOD</button>
+                <button class="filter-btn" data-filter="grills">MEAT GRILL</button>
+                <button class="filter-btn" data-filter="zambian">ZAMBIAN</button>
+                <button class="filter-btn" data-filter="seafood">SEAFOOD</button>
+                <button class="filter-btn" data-filter="drinks">DRINKS</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Zambian -->
+                <div class="menu-item fade-up" data-category="zambian">
+                    <div class="menu-item-img">🐐</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Zambian Goat Soup</h3>
+                            <span class="menu-item-badge badge-fan">Fan Favourite</span>
+                        </div>
+                        <p class="menu-item-desc">Traditional tender goat meat simmered in rich indigenous spices, a Kabulonga classic since 1985</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K120</span>
+                            <button class="add-btn" data-name="Zambian Goat Soup" data-price="120" data-emoji="🐐">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-up" data-category="zambian">
+                    <div class="menu-item-img">🍗</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Butter Chicken</h3>
+                        </div>
+                        <p class="menu-item-desc">Succulent chicken in creamy tomato sauce with authentic Indian spices, a global favorite</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K140</span>
+                            <button class="add-btn" data-name="Butter Chicken" data-price="140" data-emoji="🍗">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-up" data-category="zambian">
+                    <div class="menu-item-img">🍚</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Nshima Platter</h3>
+                        </div>
+                        <p class="menu-item-desc">Authentic Zambian nshima served with graded silver fish, Kapenta, and fresh vegetables</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K100</span>
+                            <button class="add-btn" data-name="Nshima Platter" data-price="100" data-emoji="🍚">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-up" data-category="zambian">
+                    <div class="menu-item-img">🥗</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Garden Salad</h3>
+                        </div>
+                        <p class="menu-item-desc">Fresh seasonal greens, avocado, cherry tomatoes, and house-made citrus vinaigrette</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K80</span>
+                            <button class="add-btn" data-name="Garden Salad" data-price="80" data-emoji="🥗">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grills -->
+                <div class="menu-item fade-up" data-category="grills">
+                    <div class="menu-item-img">🥩</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Pork Chop & Crayfish Curry</h3>
+                            <span class="menu-item-badge badge-chef">Chef's Pick</span>
+                        </div>
+                        <p class="menu-item-desc">Premium pork chop smothered in rich crayfish curry, our signature fusion creation</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K165</span>
+                            <button class="add-btn" data-name="Pork Chop & Crayfish Curry" data-price="165" data-emoji="🥩">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-up" data-category="grills">
+                    <div class="menu-item-img">🥩</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Steak au Poivre</h3>
+                            <span class="menu-item-badge badge-new">New</span>
+                        </div>
+                        <p class="menu-item-desc">Prime beef tenderloin with crushed peppercorns, cognac cream sauce, and truffle mash</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K180</span>
+                            <button class="add-btn" data-name="Steak au Poivre" data-price="180" data-emoji="🥩">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-up" data-category="grills">
+                    <div class="menu-item-img">🍖</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">BBQ Pork Ribs</h3>
+                            <span class="menu-item-badge badge-fan">Fan Favourite</span>
+                        </div>
+                        <p class="menu-item-desc">Slow-grilled pork ribs with house-made BBQ glaze, served with coleslaw and chunky chips</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K155</span>
+                            <button class="add-btn" data-name="BBQ Pork Ribs" data-price="155" data-emoji="🍖">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-up" data-category="grills">
+                    <div class="menu-item-img">🍔</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Gourmet Mini Burgers</h3>
+                            <span class="menu-item-badge badge-new">New</span>
+                        </div>
+                        <p class="menu-item-desc">Three bite-sized wagyu burgers with caramelized onions, gruyere, and truffle aioli</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K120</span>
+                            <button class="add-btn" data-name="Gourmet Mini Burgers" data-price="120" data-emoji="🍔">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seafood -->
+                <div class="menu-item fade-up" data-category="seafood">
+                    <div class="menu-item-img">🐟</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Grilled Tilapia</h3>
+                        </div>
+                        <p class="menu-item-desc">Fresh Lake Kariba tilapia, grilled to perfection with African spices and lemon butter</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K130</span>
+                            <button class="add-btn" data-name="Grilled Tilapia" data-price="130" data-emoji="🐟">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-up" data-category="seafood">
+                    <div class="menu-item-img">🦐</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Prawn Skewers</h3>
+                            <span class="menu-item-badge badge-chef">Chef's Pick</span>
+                        </div>
+                        <p class="menu-item-desc">Jumbo tiger prawns marinated in garlic butter, grilled on skewers with pilau rice</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K170</span>
+                            <button class="add-btn" data-name="Prawn Skewers" data-price="170" data-emoji="🦐">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drinks -->
+                <div class="menu-item fade-up" data-category="drinks">
+                    <div class="menu-item-img">🍹</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Shez Signature Mojito</h3>
+                            <span class="menu-item-badge badge-popular">Most Ordered</span>
+                        </div>
+                        <p class="menu-item-desc">Our legendary blend of white rum, fresh mint, lime, and secret ingredients. Simply the best in Zambia</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K75</span>
+                            <button class="add-btn" data-name="Shez Signature Mojito" data-price="75" data-emoji="🍹">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-up" data-category="drinks">
+                    <div class="menu-item-img">🥭</div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Fresh Mango Juice</h3>
+                        </div>
+                        <p class="menu-item-desc">Freshly squeezed Zambian mangoes, no added sugar, no preservatives. Pure tropical bliss</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-price">K40</span>
+                            <button class="add-btn" data-name="Fresh Mango Juice" data-price="40" data-emoji="🥭">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider: Cream to Dark -->
+    <div class="wave-divider cream-black">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="#0a0a0a" d="M0,100 C480,0 960,0 1440,100 L1440,100 L0,100 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Promo Banner -->
+    <section class="promo-section">
+        <div class="container">
+            <div class="promo-grid">
+                <div class="promo-content fade-up">
+                    <p class="section-label" style="color: var(--accent-gold);">Special Offers This Week</p>
+                    <h2 class="section-title">We <span style="color: var(--accent-gold);">Provide</span> The Best Experience For You</h2>
+                    <p class="promo-text">Celebrate any occasion at Shez Cafe. From intimate dinners to grand celebrations, we create unforgettable moments with exceptional food, stunning art, and warm Zambian hospitality.</p>
+                    <div class="about-buttons">
+                        <a href="#reservation" class="btn btn-primary">📅 Book a Table</a>
+                        <a href="tel:+260777150001" class="btn btn-outline">📞 Call Now</a>
+                    </div>
+                </div>
+                <div class="promo-cards fade-up">
+                    <div class="promo-card dark">
+                        <div class="promo-card-emoji">🐟</div>
+                        <h3 class="promo-card-title">Grilled Tilapia</h3>
+                        <p class="promo-card-price">K130</p>
+                    </div>
+                    <div class="promo-card red">
+                        <div class="promo-card-emoji">🥩</div>
+                        <h3 class="promo-card-title">Big Pork Chop</h3>
+                        <p class="promo-card-price">K165</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider: Dark to White -->
+    <div class="wave-divider dark-white">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="#ffffff" d="M0,0 C480,100 960,100 1440,0 L1440,0 L0,0 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Events Section -->
+    <section class="events-section" id="events">
+        <div class="container">
+            <div class="events-header fade-up">
+                <p class="section-label">Create unforgettable memories</p>
+                <h2 class="section-title">Events at <span class="accent">Shez</span></h2>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">From live music to art exhibitions, every event at Shez is a celebration of Zambian culture and creativity</p>
+            </div>
+
+            <div class="events-grid">
+                <div class="event-card fade-up">
+                    <div class="event-header music">
+                        🎵
+                        <span class="event-badge">Every Friday</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Live Music Night</h3>
+                        <p class="event-desc">Enjoy the finest local musicians performing jazz, Zambian classics, and contemporary hits while you dine under the stars.</p>
+                        <div class="event-meta">
+                            <span>🕗 8:00 PM</span>
+                            <span>📍 Garden Area</span>
+                        </div>
+                        <button class="event-btn" onclick="openEventModal('Live Music Night', 'Every Friday 8PM')">🎫 Book a Table</button>
+                    </div>
+                </div>
+
+                <div class="event-card fade-up">
+                    <div class="event-header art">
+                        🎨
+                        <span class="event-badge">Monthly</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Art Exhibition Opening</h3>
+                        <p class="event-desc">Experience the opening night of our rotating art gallery featuring talented Zambian artists. Complimentary canapés and drinks.</p>
+                        <div class="event-meta">
+                            <span>🕒 3:00 PM</span>
+                            <span>📍 Main Gallery</span>
+                        </div>
+                        <button class="event-btn" onclick="openEventModal('Art Exhibition Opening', 'Monthly 3PM')">🎫 RSVP Now</button>
+                    </div>
+                </div>
+
+                <div class="event-card fade-up">
+                    <div class="event-header birthday">
+                        🎂
+                        <span class="event-badge">By Request</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Birthday Celebrations</h3>
+                        <p class="event-desc">Make your birthday unforgettable with our special celebrations featuring live drumming, decorated private areas, and custom cakes.</p>
+                        <div class="event-meta">
+                            <span>🕐 All Day</span>
+                            <span>📍 Private Garden</span>
+                        </div>
+                        <button class="event-btn" onclick="openEventModal('Birthday Celebration', 'By Request')">🎫 Plan My Party</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-up">
+                    <div class="stat-number" data-count="10">0</div>
+                    <div class="stat-label">K+ Client Satisfaction</div>
+                </div>
+                <div class="stat-item fade-up">
+                    <div class="stat-number" data-count="39">0</div>
+                    <div class="stat-label">Years Journey</div>
+                </div>
+                <div class="stat-item fade-up">
+                    <div class="stat-number" data-count="30">0</div>
+                    <div class="stat-label">Art Dining Experience</div>
+                </div>
+                <div class="stat-item fade-up">
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-label">Special Celebrations</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider: Cream to Dark -->
+    <div class="wave-divider cream-dark">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="#0a0a0a" d="M0,100 C480,0 960,0 1440,100 L1440,100 L0,100 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="gallery-header fade-up">
+                <p class="section-label">A feast for all senses</p>
+                <h2 class="section-title">Photo <span class="accent">Gallery</span></h2>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item large fade-up" onclick="openLightbox('🍖')">🍖</div>
+                <div class="gallery-item fade-up" onclick="openLightbox('🍹')">🍹</div>
+                <div class="gallery-item fade-up" onclick="openLightbox('🎨')">🎨</div>
+                <div class="gallery-item fade-up" onclick="openLightbox('🥩')">🥩</div>
+                <div class="gallery-item fade-up" onclick="openLightbox('🐟')">🐟</div>
+                <div class="gallery-item fade-up" onclick="openLightbox('🍄')">🍄</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider: White to Cream -->
+    <div class="wave-divider white-dark">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="#f5f0e8" d="M0,0 C480,100 960,100 1440,0 L1440,0 L0,0 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="testimonials-header fade-up">
+                <p class="section-label">What our guests say</p>
+                <h2 class="section-title">Customer <span class="accent">Reviews</span></h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-up">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"The goat soup is absolutely divine — hands down the best I've had in Lusaka. The garden setting is so peaceful with live music. We come every weekend now with the family!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar c1">C</div>
+                        <div>
+                            <div class="testimonial-name">Chanda M.</div>
+                            <div class="testimonial-location">Kabulonga, Lusaka</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-up">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"We held our company event at Shez and it was flawless. The food, the art exhibitions, the outdoor pool space — our clients were absolutely blown away. 10/10 recommend for corporate events."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar c2">T</div>
+                        <div>
+                            <div class="testimonial-name">Temwa K.</div>
+                            <div class="testimonial-location">New Kasangula, Lusaka</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-up">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"The Shez Mojito is genuinely one of the best cocktails in Zambia. The pork chop with crayfish curry? Unreal. The art gallery adds such a lovely touch. Never disappoints!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar c3">B</div>
+                        <div>
+                            <div class="testimonial-name">Bwalya N.</div>
+                            <div class="testimonial-location">Ibex Hill, Lusaka</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider: Cream to Dark -->
+    <div class="wave-divider cream-black">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="#0a0a0a" d="M0,100 C480,0 960,0 1440,100 L1440,100 L0,100 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info fade-up">
+                    <p class="section-label" style="color: var(--accent-gold);">Get in touch</p>
+                    <h2 class="section-title">Come Visit <span style="color: var(--accent-gold);">Shez</span> Cafe</h2>
+                    <p class="contact-text">We'd love to welcome you to Shez Cafe & Art Gallery. For reservations, inquiries, or just to say hello, reach out to us through any of the channels below.</p>
+
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-item-content">
+                                <span class="contact-item-label">Address</span>
+                                <a href="https://maps.google.com/?q=50J+Sable+Road+Kabulonga+Lusaka" target="_blank" class="contact-item-value">50J, off Sable Road, Kabulonga, Lusaka, Zambia</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-item-content">
+                                <span class="contact-item-label">Phone</span>
+                                <a href="tel:+260777150001" class="contact-item-value">+260 77 715 0001</a>
+                                <a href="tel:+260211356429" class="contact-item-value" style="font-size: 0.9rem;">+260 211 356 429</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div class="contact-item-content">
+                                <span class="contact-item-label">WhatsApp</span>
+                                <a href="https://wa.me/260777150001" target="_blank" class="contact-item-value">+260 777 150 001</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📸</div>
+                            <div class="contact-item-content">
+                                <span class="contact-item-label">Instagram</span>
+                                <a href="https://instagram.com/shezcafe" target="_blank" class="contact-item-value">@shezcafe</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">👍</div>
+                            <div class="contact-item-content">
+                                <span class="contact-item-label">Facebook</span>
+                                <a href="https://facebook.com/shezcafe" target="_blank" class="contact-item-value">Shez Cafe and Art Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-icons">
+                        <a href="https://instagram.com/shezcafe" target="_blank" class="social-icon">📸</a>
+                        <a href="https://facebook.com/shezcafe" target="_blank" class="social-icon">👍</a>
+                        <a href="tel:+260777150001" class="social-icon">📞</a>
+                    </div>
+
+                    <div class="hours-card">
+                        <h3 class="hours-title">🕐 Opening Hours</h3>
+                        <div class="hours-list">
+                            <div class="hours-row">
+                                <span class="day">Monday</span>
+                                <span class="time">Closed</span>
+                            </div>
+                            <div class="hours-row" id="todayRow">
+                                <span class="day">Wednesday</span>
+                                <span class="time">10:00 AM – 10:30 PM</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="day">Tuesday, Thursday</span>
+                                <span class="time">10:00 AM – 10:30 PM</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="day">Friday – Saturday</span>
+                                <span class="time">10:00 AM – 11:30 PM</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="day">Sunday</span>
+                                <span class="time">10:00 AM – 10:30 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reservation-form fade-up" id="reservation">
+                    <div class="form-header">
+                        <h3 class="form-title">📅 Reserve a Table</h3>
+                        <p class="form-subtitle">Instant confirmation via WhatsApp · No payment required</p>
+                    </div>
+
+                    <form id="reservationForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-input" id="resName" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">WhatsApp Number *</label>
+                                <input type="tel" class="form-input" id="resPhone" placeholder="+260 XX XXX XXXX" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Date *</label>
+                                <input type="date" class="form-input" id="resDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Time *</label>
+                                <select class="form-select" id="resTime" required>
+                                    <option value="">Select time</option>
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="1:00 PM">1:00 PM</option>
+                                    <option value="2:00 PM">2:00 PM</option>
+                                    <option value="3:00 PM">3:00 PM</option>
+                                    <option value="4:00 PM">4:00 PM</option>
+                                    <option value="5:00 PM">5:00 PM</option>
+                                    <option value="6:00 PM">6:00 PM</option>
+                                    <option value="7:00 PM">7:00 PM</option>
+                                    <option value="8:00 PM">8:00 PM</option>
+                                    <option value="9:00 PM">9:00 PM</option>
+                                    <option value="10:00 PM">10:00 PM</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Number of Guests *</label>
+                                <select class="form-select" id="resGuests" required>
+                                    <option value="">Select guests</option>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                    <option value="7">7 Guests</option>
+                                    <option value="8">8 Guests</option>
+                                    <option value="9">9 Guests</option>
+                                    <option value="10+">10+ Guests</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Occasion</label>
+                                <select class="form-select" id="resOccasion">
+                                    <option value="">Select occasion</option>
+                                    <option value="Birthday">Birthday</option>
+                                    <option value="Anniversary">Anniversary</option>
+                                    <option value="Business Dinner">Business Dinner</option>
+                                    <option value="Date Night">Date Night</option>
+                                    <option value="Family Gathering">Family Gathering</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group full">
+                                <label class="form-label">Special Requests</label>
+                                <textarea class="form-textarea" id="resRequests" placeholder="Any dietary requirements, seating preferences, or special arrangements..."></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">📅 Confirm Reservation via WhatsApp</button>
+                        <p class="form-note">💬 You'll receive instant confirmation on WhatsApp</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <span class="nav-logo-main">Shez<span>.</span></span>
+                        <span class="nav-logo-sub">Cafe & Art Gallery</span>
+                    </a>
+                    <p class="footer-desc">Where art meets fine Zambian cuisine. Experience the perfect blend of traditional flavors, modern creativity, and inspiring local art in the heart of Kabulonga, Lusaka.</p>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/shezcafe" target="_blank" class="social-icon">📸</a>
+                        <a href="https://facebook.com/shezcafe" target="_blank" class="social-icon">👍</a>
+                        <a href="https://wa.me/260777150001" target="_blank" class="social-icon">💬</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#menu">Menu</a>
+                        <a href="#about">Our Story</a>
+                        <a href="#events">Events</a>
+                        <a href="#gallery">Gallery</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Menu Categories</h4>
+                    <div class="footer-links">
+                        <a href="#menu">Zambian Dishes</a>
+                        <a href="#menu">Grills & BBQ</a>
+                        <a href="#menu">Seafood</a>
+                        <a href="#menu">Cocktails</a>
+                        <a href="#menu">Desserts</a>
+                        <a href="#menu">Catering</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Contact Us</h4>
+                    <div class="footer-links">
+                        <a href="tel:+260777150001">📞 +260 77 715 0001</a>
+                        <a href="tel:+260211356429">📞 +260 211 356 429</a>
+                        <a href="https://wa.me/260777150001" target="_blank">💬 WhatsApp</a>
+                        <a href="https://instagram.com/shezcafe" target="_blank">📸 @shezcafe</a>
+                        <a href="https://maps.google.com/?q=50J+Sable+Road+Kabulonga+Lusaka" target="_blank">📍 50J, Sable Road</a>
+                        <a href="#reservation">📅 Reserve a Table</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bar">
+                <p class="footer-copyright">© 2025 Shez Cafe & Art Gallery. All rights reserved.</p>
+                <p class="footer-tagline">Designed with ❤️ for Lusaka</p>
+                <p class="footer-copyright">Where Art Meets Fine Zambian Cuisine</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/260777150001?text=Hello%20Shez%20Cafe!%20I'd%20like%20to%20make%20an%20inquiry." target="_blank" class="whatsapp-float">💬</a>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3 class="cart-title">🛒 Your Order</h3>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🍽️</div>
+                <p>Your cart is empty</p>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;">Add some delicious items from our menu!</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span class="cart-total-label">Total</span>
+                <span class="cart-total-value" id="cartTotal">K0</span>
+            </div>
+            <div class="cart-buttons">
+                <button class="cart-btn primary" onclick="closeCart()">Place Order</button>
+                <button class="cart-btn whatsapp" onclick="orderViaWhatsApp()">💬 Order via WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div class="modal-overlay" id="eventModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Event Booking</h3>
+                <button class="modal-close" onclick="closeEventModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="eventForm">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Your Name *</label>
+                        <input type="text" class="form-input" id="eventName" placeholder="Full name" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">WhatsApp/Phone *</label>
+                        <input type="tel" class="form-input" id="eventPhone" placeholder="+260 XX XXX XXXX" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Number of Guests</label>
+                        <select class="form-select" id="eventGuests">
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6+">6+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Special Requests</label>
+                        <textarea class="form-textarea" id="eventRequests" placeholder="Any special requirements..."></textarea>
+                    </div>
+                    <input type="hidden" id="eventType">
+                    <input type="hidden" id="eventSchedule">
+                    <button type="submit" class="submit-btn" style="background: var(--whatsapp-green);">💬 Confirm via WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <div class="lightbox-content" id="lightboxContent"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Page Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('pageLoader').classList.add('hidden');
+            }, 2000);
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            cursor.style.left = cursorX - 6 + 'px';
+            cursor.style.top = cursorY - 6 + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor hover effect
+        document.querySelectorAll('a, button, .filter-btn, .add-btn, .gallery-item').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            if (scrollTop > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (scrollTop > 400) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Back to top
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        const particleEmojis = ['🌿', '🔥', '🫚', '🌶️', '✨', '🍖', '🌶️', '✨', '🍃', '🫚', '🔥', '✨', '🌿', '🍃', '🔥'];
+        
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.textContent = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Mobile Menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll offset
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Active nav link
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // IntersectionObserver for fade-up animations
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // Counter animation
+        const counters = document.querySelectorAll('[data-count]');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const count = parseInt(target.dataset.count);
+                    let current = 0;
+                    const increment = count / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= count) {
+                            target.textContent = count + '+';
+                            clearInterval(timer);
+                        } else {
+                            target.textContent = Math.floor(current);
+                        }
+                    }, 30);
+                    counterObserver.unobserve(target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // Menu filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                menuItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hide');
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    } else {
+                        item.classList.add('hide');
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                    }
+                });
+            });
+        });
+
+        // Cart System
+        let cart = [];
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+            if (totalItems > 0) {
+                badge.classList.add('show');
+            } else {
+                badge.classList.remove('show');
+            }
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartFooter = document.getElementById('cartFooter');
+            const cartTotal = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="cart-empty">
+                        <div class="cart-empty-icon">🍽️</div>
+                        <p>Your cart is empty</p>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem;">Add some delicious items from our menu!</p>
+                    </div>
+                `;
+                cartFooter.style.display = 'none';
+            } else {
+                let itemsHTML = '';
+                let total = 0;
+
+                cart.forEach((item, index) => {
+                    total += item.price * item.qty;
+                    itemsHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-emoji">${item.emoji}</div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-price">K${item.price}</div>
+                                <div class="cart-item-controls">
+                                    <button class="qty-btn" onclick="updateQty(${index}, -1)">−</button>
+                                    <span class="cart-item-qty">${item.qty}</span>
+                                    <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                                </div>
+                            </div>
+                            <button class="cart-item-remove" onclick="removeFromCart(${index})">🗑</button>
+                        </div>
+                    `;
+                });
+
+                cartItemsContainer.innerHTML = itemsHTML;
+                cartTotal.textContent = 'K' + total;
+                cartFooter.style.display = 'block';
+            }
+        }
+
+        function addToCart(name, price, emoji) {
+            const existingIndex = cart.findIndex(item => item.name === name);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty++;
+            } else {
+                cart.push({ name, price, emoji, qty: 1 });
+            }
+            updateCartBadge();
+            updateCartUI();
+            showToast(`🛒 ${name} added to cart!`, 'success');
+        }
+
+        function updateQty(index, change) {
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartBadge();
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            const item = cart[index];
+            cart.splice(index, 1);
+            updateCartBadge();
+            updateCartUI();
+            showToast(`🗑 ${item.name} removed`, 'info');
+        }
+
+        function orderViaWhatsApp() {
+            if (cart.length === 0) return;
+            
+            let message = '🛒 *My Shez Cafe Order*\n\n';
+            let total = 0;
+            
+            cart.forEach(item => {
+                message += `${item.emoji} ${item.name} x${item.qty} = K${item.price * item.qty}\n`;
+                total += item.price * item.qty;
+            });
+            
+            message += `\n*Total: K${total}*\n\n`;
+            message += '📍 Delivery/Pickup: [Please specify]\n';
+            message += '📞 Contact: [Your phone number]';
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/260777150001?text=${encodedMessage}`, '_blank');
+        }
+
+        // Cart button events
+        document.querySelectorAll('.add-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const name = btn.dataset.name;
+                const price = parseInt(btn.dataset.price);
+                const emoji = btn.dataset.emoji;
+                addToCart(name, price, emoji);
+            });
+        });
+
+        // Cart drawer
+        const cartBtn = document.getElementById('cartBtn');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartClose = document.getElementById('cartClose');
+
+        function openCart() {
+            cartDrawer.classList.add('show');
+            cartOverlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartDrawer.classList.remove('show');
+            cartOverlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        cartBtn.addEventListener('click', openCart);
+        cartClose.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Toast notifications
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = message;
+            container.appendChild(toast);
+
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // Reservation form
+        const reservationForm = document.getElementById('reservationForm');
+        
+        // Set min date to today
+        const dateInput = document.getElementById('resDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        reservationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('resName').value.trim();
+            const phone = document.getElementById('resPhone').value.trim();
+            
+            if (!name || !phone) {
+                if (!name) document.getElementById('resName').classList.add('error');
+                if (!phone) document.getElementById('resPhone').classList.add('error');
+                showToast('Please fill in all required fields', 'error');
+                setTimeout(() => {
+                    document.querySelectorAll('.form-input.error').forEach(el => el.classList.remove('error'));
+                }, 400);
+                return;
+            }
+
+            const date = document.getElementById('resDate').value;
+            const time = document.getElementById('resTime').value;
+            const guests = document.getElementById('resGuests').value;
+            const occasion = document.getElementById('resOccasion').value;
+            const requests = document.getElementById('resRequests').value;
+
+            let message = `📅 *Table Reservation - Shez Cafe*\n\n`;
+            message += `👤 Name: ${name}\n`;
+            message += `📞 Phone: ${phone}\n`;
+            message += `📅 Date: ${date}\n`;
+            message += `🕐 Time: ${time}\n`;
+            message += `👥 Guests: ${guests}\n`;
+            if (occasion) message += `🎉 Occasion: ${occasion}\n`;
+            if (requests) message += `💬 Requests: ${requests}\n`;
+            message += `\n*Please confirm my reservation. Thank you!*`;
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/260777150001?text=${encodedMessage}`, '_blank');
+            
+            showToast('✅ Reservation details sent via WhatsApp!', 'success');
+            reservationForm.reset();
+        });
+
+        // Event modal
+        function openEventModal(eventName, schedule) {
+            document.getElementById('eventModal').classList.add('show');
+            document.getElementById('modalTitle').textContent = eventName;
+            document.getElementById('eventType').value = eventName;
+            document.getElementById('eventSchedule').value = schedule;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEventModal() {
+            document.getElementById('eventModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('eventModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('eventModal')) {
+                closeEventModal();
+            }
+        });
+
+        document.getElementById('eventForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('eventName').value.trim();
+            const phone = document.getElementById('eventPhone').value.trim();
+            
+            if (!name || !phone) {
+                showToast('Please fill in your name and phone number', 'error');
+                return;
+            }
+
+            const eventType = document.getElementById('eventType').value;
+            const schedule = document.getElementById('eventSchedule').value;
+            const guests = document.getElementById('eventGuests').value;
+            const requests = document.getElementById('eventRequests').value;
+
+            let message = `🎫 *Event Booking - Shez Cafe*\n\n`;
+            message += `🎉 Event: ${eventType}\n`;
+            message += `📅 Schedule: ${schedule}\n`;
+            message += `👤 Name: ${name}\n`;
+            message += `📞 Phone: ${phone}\n`;
+            message += `👥 Guests: ${guests}\n`;
+            if (requests) message += `💬 Requests: ${requests}\n`;
+            message += `\n*I'd like to book for this event. Please confirm availability.*`;
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/260777150001?text=${encodedMessage}`, '_blank');
+            
+            showToast('✅ Event booking sent via WhatsApp!', 'success');
+            closeEventModal();
+            document.getElementById('eventForm').reset();
+        });
+
+        // Lightbox
+        function openLightbox(emoji) {
+            document.getElementById('lightbox').classList.add('show');
+            document.getElementById('lightboxContent').textContent = emoji;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('lightbox')) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeEventModal();
+                closeCart();
+            }
+        });
+
+        // Highlight today in hours
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const todayIndex = new Date().getDay();
+        const todayName = days[todayIndex];
+        
+        document.querySelectorAll('.hours-row').forEach(row => {
+            if (row.querySelector('.day').textContent === todayName) {
+                row.classList.add('today');
+            }
+        });
+
+        // Remove error class on input
+        document.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(input => {
+            input.addEventListener('input', () => {
+                input.classList.remove('error');
+            });
+        });
+    </script>
+</body>
+</html>
